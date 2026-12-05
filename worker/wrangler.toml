@@ -1,0 +1,19 @@
+name = "flick-task-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# D1 データベース（作成後に database_id を自分のものへ差し替える）
+[[d1_databases]]
+binding = "DB"
+database_name = "flick-task-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Workers AI
+[ai]
+binding = "AI"
+
+[vars]
+# Google OAuth クライアントID（フロントの VITE_GOOGLE_CLIENT_ID と同じ値）
+GOOGLE_CLIENT_ID = ""
+# ローカル開発用デモ（本番では "0" にする）
+ALLOW_DEMO = "1"

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/*
+  Liquid Glass UI（白ベース）
+  Apple Human Interface Guidelines の「素材と奥行き」、Material Design 3 の
+  状態レイヤー/モーションの考え方を参照し、backdrop-filter のガラス質感で実装。
+*/
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.1), 0 1.5px 6px rgba(31, 38, 135, 0.06);
+  --ink: #1c1c1e;
+  --ink-sub: #6e6e73;
+  --accent: #0071e3;
+  --done: #34c759;
+  --danger: #ff3b30;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans",
+    "Noto Sans JP", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1200px 800px at 15% -10%, rgba(186, 220, 255, 0.55), transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, rgba(255, 214, 232, 0.45), transparent 55%),
+    radial-gradient(900px 900px at 50% 115%, rgba(205, 250, 220, 0.5), transparent 60%),
+    #f7f8fa;
+  background-attachment: fixed;
+}
+
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* スケルトンローディングのシマー */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton-bar {
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(120, 120, 128, 0.12) 25%,
+    rgba(120, 120, 128, 0.22) 37%,
+    rgba(120, 120, 128, 0.12) 63%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+/* スワイプ下地のアクション色 */
+.swipe-bg-complete {
+  background: linear-gradient(90deg, #34c759, #30d158);
+}
+.swipe-bg-archive {
+  background: linear-gradient(270deg, #ff9f0a, #ff3b30);
+}
+
+input::placeholder {
+  color: #aeaeb2;
+}
+
+/* iOS Safari の入力ズーム防止（16px以上を維持） */
+input,
+textarea {
+  font-size: 16px;
+}
